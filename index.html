@@ -8,6 +8,15 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-52G7LF6S');</script>
     <!-- End Google Tag Manager -->
+    <!-- Google Ads (tag do Google) — conversões disparadas no script do fim da página -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18556859401"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-18556859401');
+    </script>
+    <!-- End Google Ads -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Millena Venâncio, psicóloga (CRP 05/78593) em Niterói e São Gonçalo. Atendimento online e presencial, com abordagem em Psicanálise para crianças, adolescentes, adultos e idosos.">
@@ -906,11 +915,14 @@
     window.dataLayer = window.dataLayer || [];
     document.querySelectorAll('[href="__WA__"]').forEach(el => {
         el.href = WA;
-        /* Evento GTM: clique em qualquer botão de WhatsApp */
-        el.addEventListener('click', () => dataLayer.push({
-            event: 'whatsapp_click',
-            button_text: (el.textContent.trim() || el.getAttribute('aria-label') || '').slice(0, 60)
-        }));
+        /* Evento GTM + conversão Google Ads: clique em qualquer botão de WhatsApp */
+        el.addEventListener('click', () => {
+            dataLayer.push({
+                event: 'whatsapp_click',
+                button_text: (el.textContent.trim() || el.getAttribute('aria-label') || '').slice(0, 60)
+            });
+            gtag('event', 'conversion', { send_to: 'AW-18556859401/7KoVCI7erMMdElnozJBF' });
+        });
     });
 
     /* === NAV SCROLL === */
@@ -953,8 +965,9 @@
             const data = await res.json();
             if (data.success) {
                 form.style.display = 'none'; formOk.style.display = 'block';
-                /* Evento GTM: formulário enviado com sucesso */
+                /* Evento GTM + conversão Google Ads: formulário enviado com sucesso */
                 dataLayer.push({ event: 'form_submit_success', form_id: 'contato' });
+                gtag('event', 'conversion', { send_to: 'AW-18556859401/8DdTCJHerMMdElnozJBF' });
             }
             else throw new Error();
         } catch {
